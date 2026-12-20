@@ -1,0 +1,377 @@
+-- BRIGHTLEARN
+-- ADVANCED SQL - EXERCISE 2.1
+-- NULL FUNCTIONS
+
+
+-- TABLE 1: EMPLOYEES
+
+CREATE TABLE Employees (
+    employee_id INT,
+    name VARCHAR(50),
+    department VARCHAR(50),
+    salary INT
+);
+
+INSERT INTO Employees VALUES
+(1, 'Alice', 'HR', 5000),
+(2, 'Bob', 'IT', NULL),
+(3, 'Charlie', NULL, 7000),
+(4, 'Dana', 'Finance', NULL);
+
+
+-- TABLE 2: ORDERS
+
+CREATE TABLE Orders (
+    order_id INT,
+    customer_id INT,
+    delivery_date DATE
+);
+
+INSERT INTO Orders VALUES
+(101, 201, '2024-12-01'),
+(102, 202, NULL),
+(103, NULL, '2024-12-03');
+
+
+-- TABLE 3: STUDENTS
+
+CREATE TABLE Students (
+    student_id INT,
+    name VARCHAR(50),
+    grade INT
+);
+
+INSERT INTO Students VALUES
+(1, 'Ethan', 85),
+(2, 'Maya', NULL),
+(3, 'Olivia', 90);
+
+
+-- TABLE 4: PRODUCTS
+
+CREATE TABLE Products (
+    product_id INT,
+    name VARCHAR(50),
+    price DECIMAL(10,2),
+    discount DECIMAL(10,2)
+);
+
+INSERT INTO Products VALUES
+(501, 'Keyboard', 25, NULL),
+(502, 'Mouse', 15, 5),
+(503, 'Monitor', 100, NULL);
+
+
+-- TABLE 5: CUSTOMERS
+
+CREATE TABLE Customers (
+    customer_id INT,
+    name VARCHAR(50),
+    email VARCHAR(100)
+);
+
+INSERT INTO Customers VALUES
+(1, 'Linda', NULL),
+(2, 'Joseph', 'joseph@mail.com'),
+(3, 'Nia', NULL);
+
+
+-- TABLE 6: PAYMENTS
+
+CREATE TABLE Payments (
+    payment_id INT,
+    method VARCHAR(50),
+    status VARCHAR(50)
+);
+
+INSERT INTO Payments VALUES
+(301, 'Credit', NULL),
+(302, 'PayPal', 'Success'),
+(303, NULL, 'Failed');
+
+
+-- TABLE 7: INVENTORY
+
+CREATE TABLE Inventory (
+    item_id INT,
+    item_name VARCHAR(50),
+    quantity INT
+);
+
+INSERT INTO Inventory VALUES
+(1, 'Pen', NULL),
+(2, 'Notebook', 150),
+(3, 'Eraser', NULL);
+
+
+-- TABLE 8: EMPLOYEES_EXTRA
+
+CREATE TABLE Employees_Extra (
+    emp_id INT,
+    bonus INT,
+    commission INT
+);
+
+INSERT INTO Employees_Extra VALUES
+(1, NULL, 300),
+(2, 100, NULL),
+(3, NULL, NULL);
+
+
+-- TABLE 9: CLASSES
+
+CREATE TABLE Classes (
+    class_id INT,
+    subject VARCHAR(50),
+    room VARCHAR(50)
+);
+
+INSERT INTO Classes VALUES
+(11, 'Math', NULL),
+(12, 'Science', 'Lab A'),
+(13, 'English', NULL);
+
+
+-- TABLE 10: ATTENDANCE
+
+CREATE TABLE Attendance (
+    student_id INT,
+    date DATE,
+    status VARCHAR(50)
+);
+
+INSERT INTO Attendance VALUES
+(1, '2025-04-01', NULL),
+(2, '2025-04-01', 'Present'),
+(3, '2025-04-01', 'Absent');
+
+-- TABLE 11: BANK_ACCOUNTS
+
+
+
+CREATE TABLE Bank_Accounts (
+
+    account_id VARCHAR(10),
+
+    account_type VARCHAR(50),
+
+    balance INT
+
+);
+
+INSERT INTO Bank_Accounts VALUES
+
+('A1', 'Savings', NULL),
+
+('A2', 'Current', 5000),
+
+('A3', NULL, 2000);
+
+
+-- TABLE 12: PROJECTS
+
+
+
+CREATE TABLE Projects (
+
+    project_id INT,
+
+    title VARCHAR(100),
+
+    start_date DATE,
+
+    end_date DATE
+
+);
+
+INSERT INTO Projects VALUES
+
+(1, 'Website Revamp', '2025-01-10', NULL),
+
+(2, 'Mobile App', NULL, '2025-06-01'),
+
+(3, 'Data Migration', NULL, NULL);
+
+
+
+-- TABLE 13: REVIEWS
+
+
+
+CREATE TABLE Reviews (
+
+    review_id INT,
+
+    product_id INT,
+
+    comment VARCHAR(100),
+
+    rating INT
+
+);
+
+INSERT INTO Reviews VALUES
+
+(1, 501, 'Great product', 4),
+
+(2, 502, NULL, NULL),
+
+(3, 503, 'Works fine', 3);
+
+
+
+-- TABLE 14: SUPPLIERS
+
+CREATE TABLE Suppliers (
+
+    supplier_id INT,
+
+    name VARCHAR(100),
+
+    phone VARCHAR(20),
+
+    alt_phone VARCHAR(20)
+
+);
+
+INSERT INTO Suppliers VALUES
+
+(1, 'Global Goods', NULL, '123456789'),
+
+(2, 'Best Supplies', '987654321', NULL),
+
+(3, 'ValueSource', NULL, NULL);
+
+
+
+-- TABLE 15: USER_SETTINGS
+
+CREATE TABLE User_Settings (
+
+    user_id INT,
+
+    theme VARCHAR(50),
+
+    language VARCHAR(50),
+
+    timezone VARCHAR(50)
+
+);
+
+INSERT INTO User_Settings VALUES
+
+(1, NULL, 'English', NULL),
+
+(2, 'Dark', NULL, 'UTC+1'),
+
+(3, NULL, NULL, NULL);
+
+
+
+-- TABLE 16: MAINTENANCE
+
+
+
+CREATE TABLE Maintenance (
+
+    record_id INT,
+
+    machine_id VARCHAR(20),
+
+    issue VARCHAR(100),
+
+    technician VARCHAR(50)
+
+);
+
+INSERT INTO Maintenance VALUES
+
+(1, 'M101', 'Overheating', NULL),
+
+(2, 'M102', NULL, NULL),
+
+(3, 'M103', 'Jammed', 'Alex');
+
+-- Q1. Show all employees with their salary. If salary is NULL, display 0.
+SELECT employee_id, name, IFNULL(salary, 0) AS salary_with_default
+FROM Employees;
+
+-- Q2. Show employee names with their department. If department is NULL, show 'Not Assigned'.
+SELECT employee_id, name, IFNULL(department, 'Not Assigned') AS department_name
+FROM Employees;
+
+-- Q3. Find orders with NULL customer_id using ISNULL().
+SELECT order_id, customer_id
+FROM Orders
+WHERE ISNULL(customer_id);
+
+-- Q4. Show all orders. If delivery_date is NULL, show 'Pending'.
+SELECT order_id, customer_id, IFNULL(CAST(delivery_date AS STRING), 'Pending') AS delivery_status
+FROM Orders;
+
+-- Q5. Show all students and their grades. Replace NULL with 0.
+SELECT student_id, name, IFNULL(grade, 0) AS final_grade
+FROM Students;
+
+-- Q6. Count students who haven't been graded.
+SELECT COUNT(*) AS not_graded_count
+FROM Students
+WHERE grade IS NULL;
+
+-- Q7. Show product name, price, and final price after discount.
+SELECT product_id, name, price - IFNULL(discount, 0) AS final_price
+FROM Products;
+
+-- Q8. Count how many customers have no email.
+SELECT COUNT(*) AS missing_email_count
+FROM Customers
+WHERE email IS NULL;
+
+-- Q9. Show all customers with email. If NULL, display 'No Email'.
+SELECT customer_id, name, IFNULL(email, 'No Email') AS email_display
+FROM Customers;
+
+-- Q10. Show payment details with method replaced by 'Unknown' if NULL.
+SELECT payment_id, IFNULL(method, 'Unknown') AS method_display, status
+FROM Payments;
+
+-- Q11. Show items and their quantity (0 if NULL).
+SELECT item_id, item_name, IFNULL(quantity, 0) AS quantity_checked
+FROM Inventory;
+
+-- Q12. Show employee ID and the first available value among bonus or commission.
+SELECT emp_id, COALESCE(bonus, commission) AS first_available_reward
+FROM Employees_Extra;
+
+-- Q13. Count classes that don't have a room assigned.
+SELECT COUNT(*) AS no_room_count
+FROM Classes
+WHERE room IS NULL;
+
+-- Q14. Show attendance records. Replace NULL with 'Not Marked'.
+SELECT student_id, date, IFNULL(status, 'Not Marked') AS attendance_status
+FROM Attendance;
+
+-- Q15. Show account ID, account_type ('Unknown' if NULL), and balance (0 if NULL).
+SELECT account_id, IFNULL(account_type, 'Unknown') AS type_display, IFNULL(balance, 0) AS balance_checked
+FROM Bank_Accounts;
+
+-- Q16. Show all projects. If start_date is NULL, display 'TBD'.
+SELECT project_id, title, IFNULL(CAST(start_date AS STRING), 'TBD') AS start_display
+FROM Projects;
+
+-- Q17. Display reviews showing comment ('No Comment') and rating (0 if NULL).
+SELECT review_id, product_id, IFNULL(comment, 'No Comment') AS comment_display, IFNULL(rating, 0) AS rating_display
+FROM Reviews;
+
+-- Q18. Show supplier contact number using COALESCE(phone, alt_phone, 'No Contact').
+SELECT supplier_id, name, COALESCE(phone, alt_phone, 'No Contact') AS contact_number
+FROM Suppliers;
+
+-- Q19. Show all users and their preferences with defaults.
+SELECT user_id, IFNULL(theme, 'Light') AS theme_set, IFNULL(language, 'English') AS language_set, IFNULL(timezone, 'UTC') AS timezone_set
+FROM User_Settings;
+
+-- Q20. Show maintenance log with default issue and technician values.
+SELECT record_id, machine_id, IFNULL(issue, 'Unknown Issue') AS issue_log, IFNULL(technician, 'Not Assigned') AS technician_name
+FROM Maintenance;
