@@ -1,0 +1,209 @@
+-- BRIGHTLEARN DATA ANALYTICS
+-- SQL EXERCISE: UNION AND UNION ALL
+
+
+-- CREATE ONLINE_SALES TABLE
+
+CREATE OR REPLACE TABLE online_sales (
+    sale_id INT,
+    customer_name STRING,
+    amount INT,
+    sale_date DATE
+);
+
+
+-- INSERT ONLINE_SALES DATA
+
+INSERT INTO online_sales VALUES
+(1, 'Alice', 150, '2025-01-12'),
+(2, 'Brian', 250, '2025-02-05'),
+(3, 'Carol', 300, '2025-03-10'),
+(4, 'Daniel', 220, '2025-04-15'),
+(5, 'Emma', 180, '2025-05-02');
+
+
+-- CREATE STORE_SALES TABLE
+
+CREATE OR REPLACE TABLE store_sales (
+    sale_id INT,
+    customer_name STRING,
+    amount INT,
+    sale_date DATE
+);
+
+
+-- INSERT STORE_SALES DATA
+
+INSERT INTO store_sales VALUES
+(1, 'Fiona', 200, '2025-01-20'),
+(2, 'Brian', 250, '2025-02-08'),
+(3, 'George', 310, '2025-03-25'),
+(4, 'Alice', 150, '2025-04-18'),
+(5, 'Henry', 270, '2025-05-05');
+
+
+-- DISPLAY ONLINE_SALES
+
+SELECT *
+FROM online_sales;
+
+
+-- DISPLAY STORE_SALES
+
+SELECT *
+FROM store_sales;
+
+
+-- QUESTION 1: UNIQUE CUSTOMER NAMES
+
+SELECT customer_name
+FROM online_sales
+
+UNION
+
+SELECT customer_name
+FROM store_sales;
+
+
+-- QUESTION 2: ALL CUSTOMERS INCLUDING DUPLICATES
+
+SELECT customer_name
+FROM online_sales
+
+UNION ALL
+
+SELECT customer_name
+FROM store_sales;
+
+
+-- QUESTION 3: UNIQUE SALE DATES
+
+SELECT sale_date
+FROM online_sales
+
+UNION
+
+SELECT sale_date
+FROM store_sales
+
+ORDER BY sale_date ASC;
+
+
+-- QUESTION 4: ALL SALE DATES INCLUDING DUPLICATES
+
+SELECT sale_date
+FROM online_sales
+
+UNION ALL
+
+SELECT sale_date
+FROM store_sales;
+
+
+-- QUESTION 5: HIGH-VALUE CUSTOMERS
+
+SELECT DISTINCT
+    customer_name,
+    amount
+FROM (
+    SELECT customer_name, amount
+    FROM online_sales
+
+    UNION ALL
+
+    SELECT customer_name, amount
+    FROM store_sales
+) AS combined_sales
+
+WHERE amount > 250;
+
+
+-- QUESTION 6: COMBINED SALES DATA
+
+SELECT
+    customer_name,
+    amount,
+    sale_date
+FROM online_sales
+
+UNION ALL
+
+SELECT
+    customer_name,
+    amount,
+    sale_date
+FROM store_sales;
+
+
+-- QUESTION 7: ADD SALES SOURCE LABEL
+
+SELECT
+    customer_name,
+    amount,
+    sale_date,
+    'Online' AS source
+FROM online_sales
+
+UNION ALL
+
+SELECT
+    customer_name,
+    amount,
+    sale_date,
+    'Store' AS source
+FROM store_sales;
+
+
+-- QUESTION 8: CUSTOMERS APPEARING IN BOTH TABLES
+
+SELECT
+    customer_name,
+    COUNT(*) AS occurrences
+FROM (
+    SELECT customer_name
+    FROM online_sales
+
+    UNION ALL
+
+    SELECT customer_name
+    FROM store_sales
+) AS combined_customers
+
+GROUP BY customer_name
+
+HAVING COUNT(*) > 1;
+
+
+-- QUESTION 9: TOTAL COMBINED SALES
+
+SELECT
+    SUM(amount) AS total_amount
+FROM (
+    SELECT amount
+    FROM online_sales
+
+    UNION ALL
+
+    SELECT amount
+    FROM store_sales
+) AS combined_sales;
+
+
+-- BONUS CHALLENGE: TOTAL SPENDING PER CUSTOMER
+
+SELECT
+    customer_name,
+    SUM(amount) AS total_spent
+FROM (
+    SELECT customer_name, amount
+    FROM online_sales
+
+    UNION ALL
+
+    SELECT customer_name, amount
+    FROM store_sales
+) AS combined_sales
+
+GROUP BY customer_name
+
+ORDER BY total_spent DESC;
